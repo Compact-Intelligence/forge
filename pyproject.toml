@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forge-ai"
+version = "0.1.0"
+description = "CPU-first AI training framework — replaces torch, runs everywhere"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["deep-learning", "machine-learning", "autograd", "cpu", "arm", "neon", "openblas", "training"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-benchmark"]
+torch = ["torch"]  # For comparison benchmarks only
+
+[project.urls]
+Homepage = "https://github.com/TycoonCoder/forge"
+Repository = "https://github.com/TycoonCoder/forge"
+Issues = "https://github.com/TycoonCoder/forge/issues"
+
+[tool.setuptools.packages.find]
+include = ["forge*"]
+
+[tool.setuptools.package-data]
+forge = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
